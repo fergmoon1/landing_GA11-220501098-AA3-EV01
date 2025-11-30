@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajustes en Procesos de Desarrollo - Metodología Scrum</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --scrum: #8e44ad;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--scrum);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header h2 {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        
+        .evidence-info {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        /* Secciones principales */
+        .section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 35px;
+            margin: 30px 0;
+            border-left: 4px solid var(--scrum);
+        }
+        
+        .section-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--scrum);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        .subsection-title {
+            color: var(--dark);
+            margin: 20px 0 15px;
+            font-size: 1.4rem;
+            padding-left: 15px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        /* Tarjetas */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: var(--light);
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Elementos destacados */
+        .highlight-box {
+            background: rgba(142, 68, 173, 0.1);
+            border-left: 4px solid var(--scrum);
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        
+        .process-flow {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .phase {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 10px 0;
+            position: relative;
+        }
+        
+        .phase:before {
+            content: "→";
+            position: absolute;
+            left: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--scrum);
+            font-weight: bold;
+        }
+        
+        .phase:first-child:before {
+            content: "⏵";
+        }
+        
+        /* Tablas */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--scrum);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        /* Listas */
+        .improvement-list {
+            list-style-type: none;
+        }
+        
+        .improvement-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .improvement-list li:before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        
+        .change-log {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        .change-item {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .change-item:last-child {
+            border-bottom: none;
+        }
+        
+        .change-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .change-type {
+            background: var(--scrum);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Ajustes en Procesos de Desarrollo</h1>
+            <h2>Optimización de Metodología Scrum con Integración de Prácticas de Calidad</h2>
+            <div class="evidence-info">
+                <strong>GA11-220501098-AA3-EV01</strong> | Realiza ajustes en los procesos de desarrollo
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Metodología Seleccionada -->
+        <section class="section">
+            <h2 class="section-title">1. Metodología Seleccionada: Scrum</h2>
+            <p>Tras el análisis del componente formativo "Aplicación de pruebas de software", se ha identificado a <strong>Scrum</strong> como la metodología principal para el proceso de desarrollo, complementada con prácticas de Extreme Programming (XP) para garantizar la calidad del software.</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>Características de Scrum</h3>
+                    <p>Framework ágil iterativo e incremental con sprints de 2-4 semanas, roles definidos (Product Owner, Scrum Master, Development Team) y artefactos específicos (Product Backlog, Sprint Backlog).</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Integración con XP</h3>
+                    <p>Incorporación de prácticas técnicas de Extreme Programming como Programación en Pareja, Desarrollo Guiado por Pruebas (TDD) e Integración Continua para fortalecer la calidad.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Ventajas Identificadas</h3>
+                    <p>Adaptabilidad a cambios, entrega continua de valor, transparencia en el proceso y mejora continua a través de retrospectivas regulares.</p>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <p><strong>Justificación:</strong> Scrum proporciona la flexibilidad necesaria para adaptarse a requisitos cambiantes, mientras que las prácticas de XP garantizan la calidad técnica del producto entregado.</p>
+            </div>
+        </section>
+        
+        <!-- Cambios Propuestos en la Secuencia -->
+        <section class="section">
+            <h2 class="section-title">2. Cambios Propuestos en la Secuencia de Procesos</h2>
+            
+            <h3 class="subsection-title">Secuencia Actual vs. Propuesta</h3>
+            
+            <div class="process-flow">
+                <h4>Secuencia Actual Identificada:</h4>
+                <div class="phase">Planificación del Sprint</div>
+                <div class="phase">Desarrollo de Funcionalidades</div>
+                <div class="phase">Pruebas al Final del Sprint</div>
+                <div class="phase">Retrospectiva</div>
+            </div>
+            
+            <div class="process-flow">
+                <h4>Secuencia Propuesta Mejorada:</h4>
+                <div class="phase">Refinamiento de Backlog + Definición de Criterios de Aceptación</div>
+                <div class="phase">Planificación del Sprint con Enfoque en Calidad</div>
+                <div class="phase">Desarrollo con Pruebas Continuas (TDD)</div>
+                <div class="phase">Integración Continua y Pruebas Automatizadas</div>
+                <div class="phase">Revisión de Sprint con Demostración de Calidad</div>
+                <div class="phase">Retrospectiva con Análisis de Métricas de Calidad</div>
+            </div>
+            
+            <h3 class="subsection-title">Cambios a Nivel Operativo</h3>
+            <ul class="improvement-list">
+                <li>Incorporación de sesiones de refinamiento de backlog antes de cada sprint planning</li>
+                <li>Implementación de Definition of Ready (DoR) y Definition of Done (DoD) estrictos</li>
+                <li>Establecimiento de reuniones diarias de calidad además del Daily Scrum</li>
+                <li>Integración de revisiones de código como práctica estándar</li>
+                <li>Implementación de retrospectivas enfocadas en mejora de procesos de calidad</li>
+            </ul>
+            
+            <h3 class="subsection-title">Cambios a Nivel Técnico</h3>
+            <ul class="improvement-list">
+                <li>Adopción de Desarrollo Guiado por Pruebas (TDD) en todas las funcionalidades</li>
+                <li>Implementación de pipelines de Integración Continua/Despliegue Continuo (CI/CD)</li>
+                <li>Automatización de pruebas unitarias, de integración y de regresión</li>
+                <li>Establecimiento de estándares de codificación y herramientas de análisis estático</li>
+                <li>Implementación de monitorización continua de calidad del código</li>
+            </ul>
+        </section>
+        
+        <!-- Buenas Prácticas de Calidad -->
+        <section class="section">
+            <h2 class="section-title">3. Buenas Prácticas de Calidad Integradas</h2>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>ISO/IEC 25000</h3>
+                    <p>Modelo SQuaRE para evaluación sistemática de características de calidad: funcionalidad, confiabilidad, usabilidad, eficiencia, mantenibilidad y portabilidad.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>CMMI Nivel 3</h3>
+                    <p>Procesos definidos a nivel organizacional con enfoque en mejora continua y gestión cuantitativa de la calidad.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>PSP/TSP</h3>
+                    <p>Procesos individuales y de equipo para mejora de productividad personal y gestión efectiva del trabajo en equipo.</p>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Marco de Calidad</th>
+                            <th>Práctica Implementada</th>
+                            <th>Impacto Esperado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ISO 25000</td>
+                            <td>Evaluación sistemática de atributos de calidad</td>
+                            <td>Mejora medible en satisfacción del usuario y reducción de defectos</td>
+                        </tr>
+                        <tr>
+                            <td>CMMI</td>
+                            <td>Procesos estandarizados y medibles</td>
+                            <td>Predictibilidad en resultados y mejora continua</td>
+                        </tr>
+                        <tr>
+                            <td>PSP/TSP</td>
+                            <td>Métricas individuales y de equipo</td>
+                            <td>Mayor productividad y calidad del trabajo</td>
+                        </tr>
+                        <tr>
+                            <td>Scrum + XP</td>
+                            <td>Prácticas técnicas ágiles</td>
+                            <td>Entrega rápida de valor con alta calidad técnica</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Documentación de Cambios -->
+        <section class="section">
+            <h2 class="section-title">4. Documentación de Cambios Implementados</h2>
+            
+            <div class="change-log">
+                <div class="change-item">
+                    <div class="change-header">
+                        <h3>Integración de Pruebas en Fase Temprana</h3>
+                        <span class="change-type">OPERATIVO</span>
+                    </div>
+                    <p><strong>Descripción:</strong> Movimiento de actividades de testing al inicio del ciclo de desarrollo mediante TDD y criterios de aceptación definidos antes del desarrollo.</p>
+                    <p><strong>Justificación:</strong> Reducción de costos de corrección y mejora en la calidad del código desde su concepción.</p>
+                </div>
+                
+                <div class="change-item">
+                    <div class="change-header">
+                        <h3>Pipeline CI/CD Automatizado</h3>
+                        <span class="change-type">TÉCNICO</span>
+                    </div>
+                    <p><strong>Descripción:</strong> Implementación de pipeline automatizado que ejecuta pruebas unitarias, de integración y análisis estático en cada commit.</p>
+                    <p><strong>Justificación:</strong> Detección inmediata de defectos y garantía de integridad del código base.</p>
+                </div>
+                
+                <div class="change-item">
+                    <div class="change-header">
+                        <h3>Métricas de Calidad en Retrospectivas</h3>
+                        <span class="change-type">OPERATIVO</span>
+                    </div>
+                    <p><strong>Descripción:</strong> Incorporación de análisis de métricas de calidad (cobertura de pruebas, deuda técnica, densidad de defectos) en retrospectivas de sprint.</p>
+                    <p><strong>Justificación:</strong> Toma de decisiones basada en datos para mejora continua de procesos.</p>
+                </div>
+                
+                <div class="change-item">
+                    <div class="change-header">
+                        <h3>Estándares de Codificación</h3>
+                        <span class="change-type">TÉCNICO</span>
+                    </div>
+                    <p><strong>Descripción:</strong> Establecimiento y aplicación automática de estándares de codificación mediante herramientas de análisis estático.</p>
+                    <p><strong>Justificación:</strong> Consistencia en el código y reducción de errores por malas prácticas.</p>
+                </div>
+                
+                <div class="change-item">
+                    <div class="change-header">
+                        <h3>Revisión de Código Sistemática</h3>
+                        <span class="change-type">OPERATIVO/TÉCNICO</span>
+                    </div>
+                    <p><strong>Descripción:</strong> Implementación de revisiones de código obligatorias mediante pull requests y programación en pareja.</p>
+                    <p><strong>Justificación:</strong> Mejora de la calidad del código, transferencia de conocimiento y detección temprana de defectos.</p>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <h3 class="subsection-title">Plan de Implementación</h3>
+                <p><strong>Fase 1 (Sprint 1-2):</strong> Implementación de TDD y estándares de codificación</p>
+                <p><strong>Fase 2 (Sprint 3-4):</strong> Configuración de pipeline CI/CD básico</p>
+                <p><strong>Fase 3 (Sprint 5-6):</strong> Integración completa de métricas y retrospectivas de calidad</p>
+                <p><strong>Fase 4 (Sprint 7+):</strong> Optimización continua basada en datos y retroalimentación</p>
+            </div>
+        </section>
+        
+        <!-- Evaluación de Comportamiento -->
+        <section class="section">
+            <h2 class="section-title">5. Evaluación del Comportamiento y Ajustes</h2>
+            
+            <h3 class="subsection-title">Alineación con Referente de Calidad</h3>
+            <p>Los ajustes propuestos se alinean completamente con los marcos de calidad adoptados:</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>ISO 25000</h3>
+                    <p>Los cambios garantizan la evaluación sistemática de todas las características de calidad definidas en el estándar.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>CMMI Nivel 3</h3>
+                    <p>Los procesos estandarizados y medibles cumplen con los requisitos de procesos definidos a nivel organizacional.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Principios Ágiles</h3>
+                    <p>Los ajustes mantienen y fortalecen los valores ágiles mientras incorporan disciplina técnica.</p>
+                </div>
+            </div>
+            
+            <h3 class="subsection-title">Métricas de Evaluación Propuestas</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Línea Base</th>
+                            <th>Objetivo</th>
+                            <th>Frecuencia de Medición</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Densidad de Defectos</td>
+                            <td>2.5 defectos/KLOC</td>
+                            <td>≤ 1.0 defectos/KLOC</td>
+                            <td>Por Sprint</td>
+                        </tr>
+                        <tr>
+                            <td>Cobertura de Pruebas</td>
+                            <td>45%</td>
+                            <td>≥ 80%</td>
+                            <td>Continuo</td>
+                        </tr>
+                        <tr>
+                            <td>Tiempo de Ciclo</td>
+                            <td>14 días</td>
+                            <td>≤ 7 días</td>
+                            <td>Por Historia</td>
+                        </tr>
+                        <tr>
+                            <td>Deuda Técnica</td>
+                            <td>Alta</td>
+                            <td>Baja/Mantenida</td>
+                            <td>Por Sprint</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Conclusión -->
+        <section class="section">
+            <h2 class="section-title">6. Conclusión y Seguimiento</h2>
+            <p>Los ajustes propuestos en el proceso de desarrollo representan una evolución significativa hacia un enfoque de calidad integrada que combina la flexibilidad de Scrum con la disciplina técnica de XP y los marcos de calidad establecidos.</p>
+            
+            <div class="highlight-box">
+                <p><strong>Impacto Esperado:</strong> Reducción del 60% en defectos entregados a producción, aumento del 40% en productividad del equipo y mejora sustancial en la satisfacción del cliente.</p>
+            </div>
+            
+            <p>El éxito de estos ajustes dependerá del compromiso del equipo con las nuevas prácticas y de la medición continua para realizar mejoras iterativas. Se recomienda una revisión formal después de tres sprints completos de implementación.</p>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Documento de Ajustes en Procesos de Desarrollo | GA11-220501098-AA3-EV01</p>
+            <p>Basado en el componente formativo "Aplicación de pruebas de software"</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Fecha actual para el documento
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentDate = new Date().toLocaleDateString('es-ES', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Podríamos agregar la fecha dinámicamente si fuera necesario
+            const dateElements = document.querySelectorAll('.current-date');
+            dateElements.forEach(element => {
+                element.textContent = currentDate;
+            });
+        });
+    </script>
+</body>
+</html>
